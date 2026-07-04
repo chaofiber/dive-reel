@@ -1,0 +1,28 @@
+# Never commit footage or generated artifacts
+frames/
+pieces/
+verify/
+work/
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.mkv
+*.avi
+*.jpg
+*.jpeg
+*.png
+segments_*.csv
+*_scores.csv
+*_sheet.png
+*.manifest.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.python-version
+
+# OS
+.DS_Store

@@ -1,0 +1,4 @@
+# Core dependencies (probe.py, extract_frames.py, detect_color.py, assemble.py, verify.py)
+# ffmpeg / ffprobe must also be installed and on your PATH.
+numpy>=1.23
+pillow>=9.0
