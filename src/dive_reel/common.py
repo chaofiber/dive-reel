@@ -1,4 +1,4 @@
-"""Shared helpers for the underwater-montage scripts."""
+"""Shared helpers for dive-reel."""
 import csv
 import subprocess
 from pathlib import Path
@@ -36,7 +36,7 @@ def write_segments(path, rows):
 
 
 def clip_frame_dirs(outdir):
-    """Per-clip frame folders created by extract_frames.py."""
+    """Per-clip frame folders created by `dive-reel extract`."""
     root = Path(outdir) / "frames"
     return sorted(d for d in root.iterdir() if d.is_dir()) if root.exists() else []
 
@@ -52,14 +52,15 @@ def median_smooth(flags, win):
 
 
 def segments_from_flags(flags, fps, min_seg, merge_gap):
-    """Turn a per-frame boolean mask into [start, end] second-ranges."""
+    """Turn a per-frame boolean mask into a list of [start, end] second-ranges."""
     step = 1.0 / fps
     segs, start = [], None
     for i, f in enumerate(flags):
         if f and start is None:
             start = i * step
         elif not f and start is not None:
-            segs.append([start, i * step]); start = None
+            segs.append([start, i * step])
+            start = None
     if start is not None:
         segs.append([start, len(flags) * step])
     merged = []

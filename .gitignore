@@ -17,12 +17,20 @@ segments_*.csv
 *_sheet.png
 *.manifest.csv
 
-# Python
+# Python / packaging
 __pycache__/
 *.py[cod]
+build/
+dist/
+*.egg-info/
+.eggs/
 .venv/
 venv/
 .python-version
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
 
 # OS
 .DS_Store

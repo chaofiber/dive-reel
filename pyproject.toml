@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dive-reel"
+version = "0.1.0"
+description = "Extract the underwater parts of action-cam footage and stitch them into a montage."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Chao Ni" }]
+keywords = ["video", "ffmpeg", "clip", "underwater", "snorkeling", "montage", "action-camera"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Video :: Conversion",
+    "Intended Audience :: End Users/Desktop",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+# CLIP-based detection (recommended). Runs on CUDA / Apple MPS / CPU.
+clip = ["torch>=2.0", "transformers>=4.40"]
+# Development / CI.
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+dive-reel = "dive_reel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/chaofiber/dive-reel"
+Repository = "https://github.com/chaofiber/dive-reel"
+Issues = "https://github.com/chaofiber/dive-reel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dive_reel"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]  # long lines (mostly ffmpeg command lists) are fine

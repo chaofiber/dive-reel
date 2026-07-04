@@ -1,4 +1,0 @@
-# Extra dependencies for CLIP detection (detect_clip.py), on top of requirements.txt.
-# Installs PyTorch + HuggingFace Transformers. Runs on CUDA / Apple MPS / CPU.
-torch>=2.0
-transformers>=4.40
